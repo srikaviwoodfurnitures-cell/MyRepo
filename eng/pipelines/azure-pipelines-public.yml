@@ -46,7 +46,7 @@ parameters:
 - name: PackPlatform
   type: object
   default:
-    name: NetCore-Public
+    name: MAUI-DNCENG
     image: 1es-windows-2022
     os: windows
 
@@ -59,7 +59,7 @@ parameters:
 - name: BuildPlatforms
   type: object
   default:
-  - name: NetCore-Public
+  - name: MAUI-DNCENG
     image: 1es-windows-2022
     os: Windows
     buildScript: $(_buildScript)

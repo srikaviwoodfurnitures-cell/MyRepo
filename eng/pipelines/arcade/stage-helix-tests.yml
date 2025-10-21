@@ -35,19 +35,13 @@ parameters:
   default:
   - Debug
   - Release
-- name: buildPlatforms
+- name: helixPool
   type: object
   default:
   - name: MAUI-DNCENG
     image: 1es-windows-2022
     os: Windows
-    buildScript: $(_helixScript)
-    sln: $(buildProjects)
-  - name: Azure Pipelines
-    vmImage: $(HostedMacImage)
-    os: macOS
-    buildScript: $(_helixScriptMacOS)
-    sln: $(buildProjectsMac)
+ 
 
 stages:
 - stage: HelixTests
@@ -58,10 +52,7 @@ stages:
     - template: ${{ iif(eq(parameters.runAsPublic, 'true'), '/eng/common/templates/jobs/jobs.yml@self', '/eng/common/templates-official/jobs/jobs.yml@self') }}
       parameters:
         helixRepo: dotnet/maui
-        pool:
-          name: MAUI-DNCENG
-          vmImage: 1es-windows-2022
-          os: windows
+        pool: ${{ parameters.helixPool }}
         enableMicrobuild: true
         enablePublishUsingPipelines: true
         enablePublishBuildAssets: false

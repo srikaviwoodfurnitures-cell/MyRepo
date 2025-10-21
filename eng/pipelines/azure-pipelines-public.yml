@@ -46,7 +46,7 @@ parameters:
 - name: PackPlatform
   type: object
   default:
-    name: MAUI-DNCENG
+    name: NetCore1ESPool-Internal
     image: 1es-windows-2022
     os: windows
 
@@ -59,7 +59,7 @@ parameters:
 - name: BuildPlatforms
   type: object
   default:
-  - name: MAUI-DNCENG
+  - name: NetCore1ESPool-Internal
     image: 1es-windows-2022
     os: Windows
     buildScript: $(_buildScript)
@@ -74,6 +74,7 @@ stages:
 
 - template: /eng/pipelines/arcade/stage-helix-tests.yml@self
   parameters:
+    helixPool: ${{ parameters.PackPlatform }}
     runAsPublic: true
     prepareSteps:
     - template: /eng/pipelines/common/provision.yml@self

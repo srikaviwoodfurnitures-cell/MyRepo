@@ -35,7 +35,7 @@ parameters:
 - name: buildPlatforms
   type: object
   default:
-  - name: MAUI-DNCENG
+  - name: NetCore1ESPool-Internal
     image: 1es-windows-2022
     os: Windows
     buildScript: $(_buildScript)

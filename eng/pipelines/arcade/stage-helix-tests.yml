@@ -64,7 +64,7 @@ stages:
           os: windows
         enableMicrobuild: true
         enablePublishUsingPipelines: true
-        enablePublishBuildAssets: true
+        enablePublishBuildAssets: false
         enableTelemetry: true
         enableSourceBuild: ${{ parameters.enableSourceBuild }}
         enableSourceIndex: ${{ parameters.enableSourceIndex }}

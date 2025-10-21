@@ -34,17 +34,6 @@ parameters:
   - Release
 - name: buildPlatforms
   type: object
-  default:
-  - name: NetCore1ESPool-Internal
-    image: 1es-windows-2022
-    os: Windows
-    buildScript: $(_buildScript)
-    sln: $(buildProjects)
-  - name: Azure Pipelines
-    vmImage: $(HostedMacImage)
-    os: macOS
-    buildScript: $(_buildScriptMacOS)
-    sln: $(buildProjectsMac)
 
 stages:
 - stage: Build

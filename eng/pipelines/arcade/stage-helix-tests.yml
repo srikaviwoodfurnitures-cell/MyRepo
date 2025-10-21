@@ -37,12 +37,7 @@ parameters:
   - Release
 - name: helixPool
   type: object
-  default:
-  - name: MAUI-DNCENG
-    image: 1es-windows-2022
-    os: Windows
  
-
 stages:
 - stage: HelixTests
   displayName: Run Helix Unit Tests

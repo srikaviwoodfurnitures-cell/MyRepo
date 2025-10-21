@@ -38,7 +38,7 @@ parameters:
 - name: buildPlatforms
   type: object
   default:
-  - name: NetCore-Public
+  - name: MAUI-DNCENG
     image: 1es-windows-2022
     os: Windows
     buildScript: $(_helixScript)
@@ -59,7 +59,7 @@ stages:
       parameters:
         helixRepo: dotnet/maui
         pool:
-          name: NetCore-Public
+          name: MAUI-DNCENG
           vmImage: 1es-windows-2022
           os: windows
         enableMicrobuild: true

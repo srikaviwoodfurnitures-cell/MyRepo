@@ -12,6 +12,9 @@ parameters:
 - name: enableSourceIndex
   type: boolean
   default: false
+- name: publishAssets
+  type: boolean
+  default: false
 - name: sourceIndexParams
   type: object
   default: []
@@ -50,7 +53,7 @@ stages:
         pool: ${{ parameters.helixPool }}
         enableMicrobuild: ${{ iif(eq(parameters.runAsPublic, 'true'), 'false', 'true') }}
         enablePublishUsingPipelines: true
-        enablePublishBuildAssets: ${{ iif(eq(parameters.runAsPublic, 'true'), 'false', 'true') }}
+        enablePublishBuildAssets: ${{ parameters.publishAssets }}
         enableTelemetry: true
         enableSourceBuild: ${{ parameters.enableSourceBuild }}
         enableSourceIndex: ${{ parameters.enableSourceIndex }}

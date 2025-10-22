@@ -47,7 +47,7 @@ stages:
         pool: ${{ BuildPlatform }}
         enableMicrobuild: ${{ iif(eq(parameters.runAsPublic, 'true'), 'false', 'true') }}
         enablePublishUsingPipelines: true
-        enablePublishBuildAssets: ${{ iif(eq(parameters.runAsPublic, 'true'), 'false', 'true') }}
+        enablePublishBuildAssets: false
         enableTelemetry: true
         enableSourceBuild: ${{ parameters.enableSourceBuild }}
         enableSourceIndex: ${{ parameters.enableSourceIndex }}

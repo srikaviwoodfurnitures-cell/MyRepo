@@ -50,6 +50,13 @@ parameters:
     image: 1es-windows-2022
     os: windows
 
+- name: PackPlatformPublic
+  type: object
+  default:
+    name: NetCore-Public
+    image: 1es-windows-2022
+    os: windows
+
 - name: BuildConfigurations
   type: object
   default:
@@ -88,8 +95,12 @@ stages:
 
 - template: /eng/pipelines/arcade/stage-helix-tests.yml@self
   parameters:
-    helixPool: ${{ parameters.PackPlatform }}
-    runAsPublic: ${{ eq(variables['_RunAsPublic'], 'true') }}
+    ${{ if eq(variables['Build.DefinitionName'], 'maui-pr') }}:
+      helixPool: ${{ parameters.PackPlatformPublic }}
+      runAsPublic: true
+    ${{ else }}:
+      helixPool: ${{ parameters.PackPlatform }}
+      runAsPublic: false
     prepareSteps:
     - template: /eng/pipelines/common/provision.yml@self
       parameters:
@@ -105,8 +116,12 @@ stages:
 
 - template: /eng/pipelines/arcade/stage-pack.yml@self
   parameters:
-    pool: ${{ parameters.PackPlatform }}
-    runAsPublic: ${{ eq(variables['_RunAsPublic'], 'true') }}
+    ${{ if eq(variables['Build.DefinitionName'], 'maui-pr') }}:
+      pool: ${{ parameters.PackPlatformPublic }}
+      runAsPublic: true
+    ${{ else }}:
+      pool: ${{ parameters.PackPlatform }}
+      runAsPublic: false
     prepareSteps:
     - template: /eng/pipelines/common/provision.yml@self
       parameters:
@@ -124,10 +139,10 @@ stages:
   parameters:
     buildConfigurations: ${{ parameters.BuildConfigurations }}
     ${{ if eq(variables['Build.DefinitionName'], 'maui-pr') }}:
-      buildPlatforms: ${{ parameters.BuildPlatforms }}
+      buildPlatforms: ${{ parameters.BuildPlatformsPublic }}
       runAsPublic: true
     ${{ else }}:
-      buildPlatforms: ${{ parameters.BuildPlatformsPublic }}
+      buildPlatforms: ${{ parameters.BuildPlatforms }}
       runAsPublic: false
     prepareSteps:
     - template: /eng/pipelines/common/provision.yml@self

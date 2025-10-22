@@ -48,7 +48,7 @@ stages:
       parameters:
         helixRepo: dotnet/maui
         pool: ${{ parameters.helixPool }}
-        enableMicrobuild: true
+        enableMicrobuild: ${{ iif(eq(parameters.runAsPublic, 'true'), 'false', 'true') }}
         enablePublishUsingPipelines: true
         enablePublishBuildAssets: ${{ iif(eq(parameters.runAsPublic, 'true'), 'false', 'true') }}
         enableTelemetry: true

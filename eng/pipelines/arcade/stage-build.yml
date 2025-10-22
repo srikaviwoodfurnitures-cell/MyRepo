@@ -17,7 +17,7 @@ parameters:
   default: []
 - name: runAsPublic
   type: boolean
-  default: false
+  default: true
 - name: buildProjects
   type: string
   default: '$(Build.SourcesDirectory)/Microsoft.Maui.sln'
@@ -45,7 +45,7 @@ stages:
       parameters:
         helixRepo: dotnet/maui
         pool: ${{ BuildPlatform }}
-        enableMicrobuild: true
+        enableMicrobuild: ${{ iif(eq(parameters.runAsPublic, 'true'), 'false', 'true') }}
         enablePublishUsingPipelines: true
         enablePublishBuildAssets: ${{ iif(eq(parameters.runAsPublic, 'true'), 'false', 'true') }}
         enableTelemetry: true

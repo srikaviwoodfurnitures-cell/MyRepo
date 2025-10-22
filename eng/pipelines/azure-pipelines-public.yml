@@ -75,7 +75,7 @@ stages:
 - template: /eng/pipelines/arcade/stage-helix-tests.yml@self
   parameters:
     helixPool: ${{ parameters.PackPlatform }}
-    runAsPublic: ${{ eq(variables['_RunAsPublic'], 'true') }}
+    runAsPublic: true
     prepareSteps:
     - template: /eng/pipelines/common/provision.yml@self
       parameters:
@@ -92,7 +92,7 @@ stages:
 - template: /eng/pipelines/arcade/stage-pack.yml@self
   parameters:
     pool: ${{ parameters.PackPlatform }}
-    runAsPublic: ${{ eq(variables['_RunAsPublic'], 'true') }}
+    runAsPublic: true
     prepareSteps:
     - template: /eng/pipelines/common/provision.yml@self
       parameters:
@@ -110,7 +110,7 @@ stages:
   parameters:
     buildConfigurations: ${{ parameters.BuildConfigurations }}
     buildPlatforms: ${{ parameters.BuildPlatforms }}
-    runAsPublic: ${{ eq(variables['_RunAsPublic'], 'true') }}
+    runAsPublic: true
     prepareSteps:
     - template: /eng/pipelines/common/provision.yml@self
       parameters:

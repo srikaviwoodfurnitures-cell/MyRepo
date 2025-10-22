@@ -70,6 +70,20 @@ parameters:
     buildScript: $(_buildScriptMacOS)
     sln: '$(Build.SourcesDirectory)/Microsoft.Maui-mac.slnf'
 
+- name: BuildPlatformsPublic
+  type: object
+  default:
+  - name: NetCore-Public
+    image: 1es-windows-2022
+    os: Windows
+    buildScript: $(_buildScript)
+    sln: '$(Build.SourcesDirectory)/Microsoft.Maui.sln'
+  - name: Azure Pipelines
+    vmImage: $(HostedMacImage)
+    os: macOS
+    buildScript: $(_buildScriptMacOS)
+    sln: '$(Build.SourcesDirectory)/Microsoft.Maui-mac.slnf'
+
 stages:
 
 - template: /eng/pipelines/arcade/stage-helix-tests.yml@self
@@ -109,8 +123,12 @@ stages:
 - template: /eng/pipelines/arcade/stage-build.yml@self
   parameters:
     buildConfigurations: ${{ parameters.BuildConfigurations }}
-    buildPlatforms: ${{ parameters.BuildPlatforms }}
-    runAsPublic: ${{ eq(variables['_RunAsPublic'], 'true') }}
+    ${{ if eq(variables['Build.DefinitionName'], 'maui-pr') }}:
+      buildPlatforms: ${{ parameters.BuildPlatforms }}
+      runAsPublic: true
+    ${{ else }}:
+      buildPlatforms: ${{ parameters.BuildPlatformsPublic }}
+      runAsPublic: false
     prepareSteps:
     - template: /eng/pipelines/common/provision.yml@self
       parameters:

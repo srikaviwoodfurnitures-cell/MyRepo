@@ -162,7 +162,12 @@ stages:
     jobMatrix:
     - name: win_unit_tests
       displayName: Windows Unit Tests
-      pool: ${{ parameters.PackPlatform }}
+      ${{ if eq(variables['Build.DefinitionName'], 'maui-pr') }}:
+        pool: ${{ parameters.PackPlatformPublic }}
+        runAsPublic: true
+      ${{ else }}:
+        pool: ${{ parameters.PackPlatform }}
+        runAsPublic: false
       timeout: 90
       testOS: Windows
     - name: mac_unit_tests
@@ -181,7 +186,12 @@ stages:
     publishTaskPrefix: ''
     jobMatrix:
     - name: win_sample_tests
-      pool: ${{ parameters.PackPlatform }}
+      ${{ if eq(variables['Build.DefinitionName'], 'maui-pr') }}:
+        pool: ${{ parameters.PackPlatformPublic }}
+        runAsPublic: true
+      ${{ else }}:
+        pool: ${{ parameters.PackPlatform }}
+        runAsPublic: false
       timeout: 120
       testCategory: Samples
     - name: mac_sample_tests
@@ -193,7 +203,12 @@ stages:
       testCategory: Samples
 
     - name: win_wintemplate_tests
-      pool: ${{ parameters.PackPlatform }}
+      ${{ if eq(variables['Build.DefinitionName'], 'maui-pr') }}:
+        pool: ${{ parameters.PackPlatformPublic }}
+        runAsPublic: true
+      ${{ else }}:
+        pool: ${{ parameters.PackPlatform }}
+        runAsPublic: false
       timeout: 120
       testCategory: WindowsTemplates
 
@@ -206,7 +221,12 @@ stages:
     #   testCategory: WindowsTemplates
 
     - name: win_buildtemplate_tests
-      pool: ${{ parameters.PackPlatform }}
+      ${{ if eq(variables['Build.DefinitionName'], 'maui-pr') }}:
+        pool: ${{ parameters.PackPlatformPublic }}
+        runAsPublic: true
+      ${{ else }}:
+        pool: ${{ parameters.PackPlatform }}
+        runAsPublic: false
       timeout: 120
       testCategory: Build
     - name: mac_buildtemplate_tests
@@ -218,7 +238,12 @@ stages:
       testCategory: Build
 
     - name: win_blazortemplate_tests
-      pool: ${{ parameters.PackPlatform }}
+      ${{ if eq(variables['Build.DefinitionName'], 'maui-pr') }}:
+        pool: ${{ parameters.PackPlatformPublic }}
+        runAsPublic: true
+      ${{ else }}:
+        pool: ${{ parameters.PackPlatform }}
+        runAsPublic: false
       timeout: 120
       testCategory: Blazor
     - name: mac_blazortemplate_tests
@@ -230,7 +255,12 @@ stages:
       testCategory: Blazor
 
     - name: win_multitemplate_tests
-      pool: ${{ parameters.PackPlatform }}
+      ${{ if eq(variables['Build.DefinitionName'], 'maui-pr') }}:
+        pool: ${{ parameters.PackPlatformPublic }}
+        runAsPublic: true
+      ${{ else }}:
+        pool: ${{ parameters.PackPlatform }}
+        runAsPublic: false
       timeout: 120
       testCategory: MultiProject
     - name: mac_multitemplate_tests

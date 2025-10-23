@@ -1,5 +1,8 @@
+using System.Linq;
 using Microsoft.Maui.Graphics;
 using NUnit.Framework;
+
+using static Microsoft.Maui.Controls.Xaml.UnitTests.MockSourceGenerator;
 
 namespace Microsoft.Maui.Controls.Xaml.UnitTests;
 
@@ -119,6 +122,61 @@ public partial class XStatic : ContentPage
 		{
 			var layout = new XStatic(inflator);
 			Assert.AreEqual(MockxStatic.Nested.Foo, layout.nestedField.Text);
+		}
+
+		[Test]
+		public void ProvideValueIsNotInvoked([Values(XamlInflator.SourceGen)] XamlInflator inflator)
+		{
+			if (inflator != XamlInflator.SourceGen)
+            {
+				var result = CreateMauiCompilation()
+					.WithAdditionalSource(
+"""
+using Microsoft.Maui.Graphics;
+using NUnit.Framework;
+
+namespace Microsoft.Maui.Controls.Xaml.UnitTests;
+
+
+public class Icons
+{
+	public const string CLOSE = "ic_close.png";
+}
+
+public class MockxStatic
+{
+	public static string MockStaticProperty { get { return "Property"; } }
+	public const string MockConstant = "Constant";
+	public static string MockField = "Field";
+	public static string MockFieldRef = Icons.CLOSE;
+	public string InstanceProperty { get { return "InstanceProperty"; } }
+	public static readonly Color BackgroundColor = Colors.Fuchsia;
+
+	public class Nested
+	{
+		public static string Foo = "FOO";
+	}
+}
+
+public enum MockEnum : long
+{
+	First,
+	Second,
+	Third,
+}
+
+public partial class XStatic : ContentPage
+{
+	public XStatic() => InitializeComponent();
+}
+""")
+					.RunMauiSourceGenerator(typeof(XStatic));
+
+				Assert.IsFalse(result.Diagnostics.Any());
+				var initComp = result.GeneratedInitializeComponent();
+				Assert.That(initComp, Does.Not.Contain("ProvideValue"));
+            }
+        
 		}
 	}
 }

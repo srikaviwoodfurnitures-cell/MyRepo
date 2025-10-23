@@ -73,6 +73,7 @@ internal static class TypeConverterRegistry
 		Register(new ConstraintConverter());
 		Register(new BindablePropertyConverter());
 		Register(new RDSourceConverter());
+		Register(new TypeTypeConverter());
 
 		return true;
 	}

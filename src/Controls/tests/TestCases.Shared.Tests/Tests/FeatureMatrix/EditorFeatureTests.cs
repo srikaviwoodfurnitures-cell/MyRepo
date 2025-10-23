@@ -67,11 +67,17 @@ public class EditorFeatureTests : UITest
 #endif
 
 	[Test, Order(1)]
-	public void VerifyEditorFocusedEvent()
+	public async Task VerifyEditorFocusedEvent()
 	{
 		App.WaitForElement("TestEditor");
 		App.Tap("TestEditor");
-		App.DismissKeyboard();
+		await Task.Delay(100);
+#if ANDROID || IOS
+		if (App.IsKeyboardShown())
+		{
+			App.DismissKeyboard();
+		}
+#endif
 		Assert.That(App.WaitForElement("FocusedLabel").GetText(), Is.EqualTo("Focused: Event Triggered"));
 	}
 
